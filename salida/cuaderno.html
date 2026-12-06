@@ -7831,7 +7831,7 @@ body.jp-Notebook{max-width:1120px;margin:28px auto;padding:36px 48px 56px !impor
 </ol>
 <h2 id="C%C3%B3mo-ejecutarlo">Cómo ejecutarlo<a class="anchor-link" href="#C%C3%B3mo-ejecutarlo">¶</a></h2><ol>
 <li><code>pip install -r requirements.txt</code>.</li>
-<li>Copia <code>.env.example</code> a <code>.env</code>. Ya trae el servidor, el puerto, la base y el usuario de solo lectura; la contraseña no está en el repositorio y se entrega por separado. Puedes escribirla en <code>.env</code> (<code>DB_PASSWORD=</code>) o dejarla en blanco: el cuaderno te la pedirá al conectar.</li>
+<li>Copia <code>.env.example</code> a <code>.env</code>. Ya trae el servidor, el puerto, la base y el usuario de solo lectura; la contraseña no está en el repositorio: te la paso aparte. Puedes escribirla en <code>.env</code> (<code>DB_PASSWORD=</code>) o dejarla en blanco: el cuaderno te la pedirá al conectar.</li>
 <li>Abre este cuaderno y ejecútalo entero (<em>Run All</em>).</li>
 </ol>
 <p>En Colab, instala antes <code>psycopg[binary]</code> y <code>python-dotenv</code>; sin archivo <code>.env</code>, define <code>DB_HOST</code>, <code>DB_USER</code> y las demás con <code>os.environ[...]</code> en una celda y escribe la contraseña cuando se pida. La sección 5 usa las librerías JavaScript guardadas en <code>panel/assets</code>, así que el panel no necesita internet.</p>
@@ -8487,12 +8487,12 @@ Duplicados por (fecha, lat, lon, magnitud): 0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Qu%C3%A9-decido-a-la-vista-de-esto">Qué decido a la vista de esto<a class="anchor-link" href="#Qu%C3%A9-decido-a-la-vista-de-esto">¶</a></h3><p>Las decisiones salen de lo que ha enseñado la celda anterior, no de una receta fija:</p>
+<h3 id="Qu%C3%A9-decido-a-la-vista-de-esto">Qué decido a la vista de esto<a class="anchor-link" href="#Qu%C3%A9-decido-a-la-vista-de-esto">¶</a></h3><p>Las decisiones salen de lo que muestra la celda anterior, no de una receta fija:</p>
 <ul>
 <li><strong>Fecha</strong>: llega como texto con día y hora en UTC. La convierto a tipo fecha. El panel usa solo el día, porque la pregunta es por años y meses.</li>
 <li><strong>Sin país (en torno al 76 % de los eventos)</strong>: <strong>no los elimino.</strong> Son la mayor parte de los datos y borrarlos falsearía el conjunto. Tampoco los asigno "al país más cercano", porque sería inventar un dato. Los dejo con la etiqueta <strong>"Sin país asignado"</strong> y <strong>no los llamo "en el mar"</strong>: casi todos están en el océano, pero algunos son sismos costeros que caen fuera del polígono simplificado de un país (por ejemplo, algunos de Japón). Llamarlos "mar" sería afirmar algo que los datos no dicen. Para que no distorsionen el ranking de países, no los dibujo como una barra (aplastaría la escala) sino que muestro su número aparte, y se pueden filtrar.</li>
 <li><strong>Profundidad negativa</strong>: son valores ínfimos (décimas de kilómetro) que USGS da cuando el foco está prácticamente en superficie. Son válidos, no un error: <strong>los conservo</strong> y solo los trato como 0 al agrupar por tramos de profundidad.</li>
-<li><strong>Magnitud, coordenadas y duplicados</strong>: dentro de rango y sin duplicados, así que no elimino ninguna fila. Que "después" no signifique "sin nulos": la columna del país sigue teniendo huecos a propósito.</li>
+<li><strong>Magnitud, coordenadas y duplicados</strong>: dentro de rango y sin duplicados, así que no elimino ninguna fila. La columna del país sigue teniendo huecos, y es a propósito.</li>
 </ul>
 </div>
 </div>
@@ -9559,7 +9559,7 @@ Histograma de magnitud
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Construcci%C3%B3n-del-panel">5. Construcción del panel<a class="anchor-link" href="#5.-Construcci%C3%B3n-del-panel">¶</a></h2><p>El panel es <strong>un único archivo HTML</strong> que funciona sin conexión y que se genera desde este cuaderno. No me limito a Plotly porque necesito cosas que no encaja: un <strong>mapa del mundo</strong> con puntos de tamaño variable y selección de zona (lo dibujo con d3 sobre un lienzo, que aguanta decenas de miles de puntos), y <strong>filtros cruzados</strong> entre todos los gráficos (lo programo en JavaScript sobre los datos incrustados). Plotly lo sigo usando para línea, barras e histogramas.</p>
+<h2 id="5.-Construcci%C3%B3n-del-panel">5. Construcción del panel<a class="anchor-link" href="#5.-Construcci%C3%B3n-del-panel">¶</a></h2><p>El panel es <strong>un único archivo HTML</strong> que funciona sin conexión y que se genera desde este cuaderno. No me limito a Plotly porque necesito cosas que no resuelve bien: un <strong>mapa del mundo</strong> con puntos de tamaño variable y selección de zona (lo dibujo con d3 sobre un lienzo, que aguanta decenas de miles de puntos), y <strong>filtros cruzados</strong> entre todos los gráficos (lo programo en JavaScript sobre los datos incrustados). Plotly lo sigo usando para línea, barras e histogramas.</p>
 <p>Los pasos son tres: descargo las librerías (con la versión fijada, para que el resultado sea reproducible), incrusto los datos preparados en la plantilla y escribo <code>dashboard.html</code>. La plantilla (HTML, CSS y JavaScript) está en la siguiente celda; es larga y no hace falta leerla para ejecutar el cuaderno.</p>
 </div>
 </div>
@@ -10346,7 +10346,6 @@ let rt; window.addEventListener('resize',()=&gt;{ clearTimeout(rt); rt=setTimeou
 <li><strong>Dos orígenes de datos.</strong> La base del observatorio nació con 2025 y cargué 2024 después con las mismas reglas, para poder comparar con una sola consulta. La copia que consulta este cuaderno es una instantánea de esa base: no se actualiza sola.</li>
 <li><strong>El panel no se actualiza solo:</strong> es una foto de los datos de la base en el momento de ejecutar el cuaderno. Un siguiente paso sería conectarlo a la API del observatorio.</li>
 </ul>
-<h2 id="C%C3%B3mo-publicarlo">Cómo publicarlo<a class="anchor-link" href="#C%C3%B3mo-publicarlo">¶</a></h2><p><code>dashboard.html</code> es un solo archivo. Para tener un enlace: renombrarlo a <code>index.html</code>, ponerlo en una carpeta y arrastrarla a <em>app.netlify.com/drop</em>.</p>
 </div>
 </div>
 </div>
