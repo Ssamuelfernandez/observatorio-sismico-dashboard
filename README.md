@@ -4,6 +4,19 @@ Trabajo de la sesión 10 (cuadros de mando), Sistemas de Big Data. Sismos de mag
 
 **Entregables:** `notebooks/Dashboard_Sismico_Observatorio.ipynb` (ejecutado, con todo el proceso explicado) y `salida/dashboard.html` (el panel, un único archivo que funciona sin internet).
 
+## Ver el resultado sin instalar nada
+Netlify publica la carpeta `salida/` desde este repositorio (configuración en `netlify.toml`) y se actualiza con cada `git push`:
+- **Panel:** la portada del sitio (`salida/dashboard.html`).
+- **Cuaderno ejecutado:** `/cuaderno.html` (`salida/cuaderno.html`), con todas las salidas.
+
+Enlace: _pendiente de añadir_
+
+Tras volver a ejecutar el cuaderno, se regenera la versión web con:
+
+```bash
+jupyter nbconvert --to html notebooks/Dashboard_Sismico_Observatorio.ipynb --output-dir salida --output cuaderno.html
+```
+
 ## Cómo ejecutarlo
 
 ```bash

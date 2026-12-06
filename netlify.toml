@@ -1,0 +1,9 @@
+# Netlify publica la carpeta salida/ tal cual (no hay paso de compilación)
+[build]
+  publish = "salida"
+
+# La portada es el panel
+[[redirects]]
+  from = "/"
+  to = "/dashboard.html"
+  status = 200
