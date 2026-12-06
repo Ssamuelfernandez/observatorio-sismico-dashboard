@@ -1,9 +1,9 @@
 # Checklist de la rúbrica del profesor (10 puntos)
 
 ## 1. Extracción de datos (1,5)
-- [x] psycopg2 o SQLAlchemy con credenciales en variables de entorno — SQLAlchemy + psycopg; `DB_*` en variables de entorno o `.env`
+- [x] psycopg2 o SQLAlchemy con credenciales en variables de entorno — SQLAlchemy + psycopg; `DB_*` en variables de entorno o `.env`, conexión cifrada
 - [x] Solo las columnas necesarias (sin `SELECT *`)
-- [x] `LEFT JOIN` con la tabla de países (no se pierden los eventos sin país) — `live.current_event LEFT JOIN public.country`, comprobado con los totales (14.175 + 18.302)
+- [x] `LEFT JOIN` con la tabla de países (no se pierden los eventos sin país) — `live.current_event LEFT JOIN public.country` (la tabla de países del observatorio es `public.country`), comprobado con los totales (14.175 + 18.302)
 - [x] Coordenadas: columnas `lon`/`lat` + celda que las compara con el JSON original (la rúbrica habla de `reference.country` y de JSON; en nuestro modelo es `public.country`; documentar la equivalencia) — `lon`/`lat` son columnas de `live.current_event`; no hay JSON en esta base
 - [x] Cerrar conexión / `engine.dispose()`
 
@@ -34,8 +34,8 @@
 - [x] Tooltips con lugar, fecha, magnitud y profundidad
 
 ## 7. Documentación y conclusiones (1)
-- [x] Se ejecuta de principio a fin sin errores (el cuaderno del repo se guardó ejecutado contra la base del `compose.yaml`)
+- [ ] Se ejecuta de principio a fin sin errores (pendiente de guardar el cuaderno ejecutado contra la base alojada)
 - [x] Markdown por fase (extracción, limpieza, cuadro de mando) y por decisión de diseño
 - [x] 3 o más conclusiones, calculadas desde los datos reales
 
-> Marcado según `notebooks/Dashboard_Sismico_Observatorio.ipynb`. Lo único que choca con la rúbrica al pie de la letra: la tabla de países es `public.country` (no `reference.country`) y el histograma de magnitud va en escala logarítmica.
+> Marcado según `notebooks/Dashboard_Sismico_Observatorio.ipynb`. Diferencias con la rúbrica al pie de la letra: la tabla de países es `public.country` (no `reference.country`), las coordenadas son columnas y no un JSON, y el histograma de magnitud va en escala logarítmica.

@@ -18,5 +18,7 @@
 - El histograma de magnitud usa escala logarítmica: con escala lineal los sismos grandes serían invisibles. Es el único eje que no arranca en una escala lineal desde cero.
 
 ## Base de datos
-- Los datos se consultan en PostgreSQL, desplegado con `compose.yaml` y cargado desde `data/eventos_panel.csv` (sismos M ≥ 4 de 2024 y 2025). El observatorio en producción solo guarda 2025, así que la base del repo contiene los dos años.
-- El CSV no trae el código de país original ni la hora, por eso `public.country.country_id` es un número propio y `live.current_event` guarda solo la fecha.
+- El cuaderno consulta la base PostgreSQL del observatorio (copia alojada en Supabase para poder acceder desde otro equipo, con un usuario de solo lectura). Esquema real: `live.current_event` y `public.country`.
+- La rúbrica menciona `reference.country`; en el observatorio la tabla de países es `public.country`, y las coordenadas son las columnas `lon` y `lat` de `live.current_event` (no hace falta extraerlas de un JSON).
+- La consulta acota a 2024-2025, magnitud ≥ 4 y `NOT is_synthetic`, para que las cifras coincidan con los controles (14.175 y 18.302).
+- Credenciales solo por variables de entorno; conexión cifrada (`sslmode=require`).
