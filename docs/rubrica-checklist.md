@@ -4,7 +4,7 @@
 - [x] psycopg2 o SQLAlchemy con credenciales en variables de entorno — SQLAlchemy + psycopg; `DB_*` en variables de entorno o `.env`, conexión cifrada
 - [x] Solo las columnas necesarias (sin `SELECT *`)
 - [x] `LEFT JOIN` con la tabla de países (no se pierden los eventos sin país) — `live.current_event LEFT JOIN public.country` (la tabla de países del observatorio es `public.country`), comprobado con los totales (14.175 + 18.302)
-- [x] Coordenadas: columnas `lon`/`lat` + celda que las compara con el JSON original (la rúbrica habla de `reference.country` y de JSON; en nuestro modelo es `public.country`; documentar la equivalencia) — `lon`/`lat` son columnas de `live.current_event`; no hay JSON en esta base
+- [x] Coordenadas: `lon` y `lat` son columnas de `live.current_event` (la rúbrica habla de extraerlas de un JSON y de `reference.country`; en el observatorio la tabla de países es `public.country` y las coordenadas ya vienen como columnas)
 - [x] Cerrar conexión / `engine.dispose()`
 
 ## 2. Limpieza y preparación (2)
@@ -34,7 +34,7 @@
 - [x] Tooltips con lugar, fecha, magnitud y profundidad
 
 ## 7. Documentación y conclusiones (1)
-- [ ] Se ejecuta de principio a fin sin errores (pendiente de guardar el cuaderno ejecutado contra la base alojada)
+- [x] Se ejecuta de principio a fin sin errores (cuaderno guardado con las salidas, ejecutado contra la base alojada: 32.477 filas, controles 14.175 y 18.302 correctos)
 - [x] Markdown por fase (extracción, limpieza, cuadro de mando) y por decisión de diseño
 - [x] 3 o más conclusiones, calculadas desde los datos reales
 
