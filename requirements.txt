@@ -1,0 +1,6 @@
+pandas
+numpy
+sqlalchemy>=2
+psycopg[binary]>=3
+python-dotenv
+jupyter
