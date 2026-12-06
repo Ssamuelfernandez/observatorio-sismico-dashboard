@@ -10,7 +10,7 @@
 ## 2. Limpieza y preparación (2)
 - [x] Calidad ANTES de limpiar: tipos, nulos, rangos, duplicados (dejarlo reflejado)
 - [x] Sin país = "En el mar / sin país", con decisión justificada
-- [x] Fechas a tipo fecha; variables derivadas: mes, tramo de magnitud, tramo de profundidad
+- [x] Fechas a tipo fecha; variables derivadas: mes, tramo de magnitud, clase de profundidad, secuencia de Kamchatka
 - [x] Un DataFrame agregado por cada visualización
 
 ## 3. Objetivo, audiencia y KPIs (1,5)

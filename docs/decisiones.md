@@ -5,6 +5,12 @@
 - Mapa (equal earth) porque los datos son ubicaciones; tamaño = magnitud.
 - Energía como nº de terremotos de M 7 equivalentes: E ≈ 10^(1,5·M + 4,8) J.
 - Filtro cruzado por mes, zona del mapa y tramos de histograma; sin selectores que fragmenten la vista (Few).
+- Secuencia de Kamchatka marcada (no eliminada): sismos de 2025 desde el 20-07 en el recuadro lat 49–54, lon 155–165 (3.665). Explica el 89 % de la diferencia entre años: sin ella, +3,3 % de sismos y +3,2 puntos de superficiales. Los KPIs la muestran como segunda línea y la tendencia como línea punteada.
+- KPI de energía con la parte que aporta el mayor sismo (83 % en 2025).
+- Profundidad en 3 clases (superficial < 70, intermedia 70–300, profunda ≥ 300 km) en lugar de tramos de 50 km.
+- Histograma de magnitud con los recuentos de M ≥ 6 y M ≥ 7 en el subtítulo.
+- Lugares traducidos al castellano (países con `public.country.admin` → `name_es`, regiones frecuentes con diccionario).
+- Caja de filtros junto a los KPIs (año, mes, país, magnitud, profundidad, zona), sincronizada con los clics en los gráficos. Los KPIs pierden los minigráficos, que repetían la evolución mensual.
 - Sin gráficos circulares ni 3D.
 
 ## Cambios tras leer la rúbrica (hechos en la v3)
